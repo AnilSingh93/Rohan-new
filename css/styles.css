@@ -328,7 +328,9 @@ a {
 }
 
 .eyebrow.light {
-    color: var(--gold);
+    /* color: var(--gold); */
+    color: #fff;
+    text-align: center;
 }
 
 h1,
@@ -401,15 +403,32 @@ h1 em {
 }
 
 .hero-bg {
-    /* background: url("../assets/image4.jpeg"); */
-    background: url("../assets/image1.png");
-    background-position: center;
-    background-size: cover;
-    transition: background-image .6s;
+    display: flex;
+    transition: transform .6s ease-in-out;
+    will-change: transform;
+}
+
+.hero-bg img {
+    flex: 0 0 100%;
+    min-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
 }
 
 .hero-shade {
-    background: linear-gradient(90deg, rgb(2 1 1 / 84%) 0%, rgba(12, 37, 29, .55) 48%, rgba(11, 31, 26, .12) 100%), linear-gradient(0deg, rgba(10, 27, 21, .38), transparent 25%);
+    /* background: linear-gradient(90deg, rgb(2 1 1 / 84%) 0%, rgba(12, 37, 29, .55) 48%, rgba(11, 31, 26, .12) 100%), linear-gradient(0deg, rgba(10, 27, 21, .38), transparent 25%); */
+    background: linear-gradient(to right, #0202028f 50%, transparent 100%);
+    max-width: 100%;
+    /* background: linear-gradient(90deg, rgb(2 1 1 / 84%) 0%, rgba(12, 37, 29, .55) 48%, rgba(11, 31, 26, .12) 100%), linear-gradient(0deg, rgba(10, 27, 21, .38), transparent 25%); */
+    /* background: linear-gradient(to right, #0202028f 50%, transparent 100%);         */
+    /* background: linear-gradient(115deg, #fdf6ea26 0%, #fffaf329 38%, #ffffff00 62%);
+        backdrop-filter: blur(10px); */
+    background: #00000075;
+    opacity: .6;
+
 }
 
 .hero-content {
@@ -420,26 +439,44 @@ h1 em {
 
 .hero h1 {
     font-size: clamp(54px, 7vw, 88px);
-    max-width: 720px;
-    margin: 0 0 22px
+    /* max-width: 720px; */
+    margin: 0 0 22px;
+    text-align: center;
+    font-weight: bold;
 }
 
 .hero h1 em {
-    color: var(--gold);
+    /* color: var(--gold); */
+    color: #fff;
+    font-weight: bold;
 }
 
 .hero-content>p {
-    font-size: 16px;
+    font-size: 18px;
     max-width: 510px;
-    color: #e7e9e3;
-    line-height: 1.8
+    color: #fff;
+    line-height: 1.8;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.hero-actions a.btn {
+    letter-spacing: 1px;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.hero-actions a.text-link.light-link {
+    font-size: 12px;
+    font-weight: 500;
 }
 
 .hero-actions {
     display: flex;
     align-items: center;
     gap: 30px;
-    margin-top: 32px
+    margin-top: 32px;
+    justify-content: center;
 }
 
 .light-link {
@@ -454,7 +491,9 @@ h1 em {
     margin-top: 75px;
     color: #e3e7df;
     font-size: 11px;
-    letter-spacing: .04em
+    letter-spacing: .04em;
+    display: none;
+
 }
 
 .hero-note b {
@@ -505,6 +544,7 @@ h1 em {
     bottom: 18px;
     left: 50%;
     transform: translateX(-50%);
+    z-index: 2;
     display: flex;
     justify-content: space-between;
     color: #ffffffa8;
@@ -734,6 +774,65 @@ article.benefit:before {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px
+}
+
+div#videoModal {
+    position: fixed;
+    z-index: 123;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #00000078;
+    backdrop-filter: blur(5px);
+    /* background: radial-gradient(center, ellipse cover, rgba(0, 0, 0, 0.65) 0%, #000000 100%); */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out;
+}
+
+div#videoModal .video-modal-content {
+    position: relative;
+    top: 50%;
+    left: 50%;
+    width: auto;
+    height: 100%;
+    background-color: #fff;
+    transform: translate(-50%, -50%);
+    max-width: 500px;
+    max-height: 500px;
+}
+
+div#videoModal span.close-modal {
+    position: absolute;
+    z-index: 0;
+    top: -30px;
+    right: -30px;
+    padding: 5px 10px;
+    border: none;
+    outline: none;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #000;
+    background-color: #fff;
+    font-size: 35px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+div#videoModal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+div#videoModal .video-modal-content video#popupVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .video-card {
@@ -1402,7 +1501,7 @@ article.benefit:before {
 
 section#contact:after {
     content: "";
-    background-image: url(https://fse.jegtheme.com/tshivaga/wp-content/uploads/sites/91/2025/04/tshivaga-flower-overlay.png);
+    background-image: url(../assets/tshivaga-flower-overlay.png);
     background-repeat: no-repeat;
     background-size: contain;
     position: absolute;
@@ -1416,7 +1515,7 @@ section#contact:after {
 
 section#contact:before {
     content: "";
-    background: linear-gradient(to right, #0202029c, transparent 85%), url(https://fse.jegtheme.com/tshivaga/wp-content/uploads/sites/91/2025/04/tshivaga-booking-img.jpg);
+    background: linear-gradient(to right, #0202029c, transparent 85%), url("../assets/flower.avif");
     background-repeat: no-repeat;
     background-size: cover;
     position: absolute;
@@ -1425,7 +1524,7 @@ section#contact:before {
     width: 100%;
     height: 100%;
     opacity: 1;
-    max-width: calc(50% - 35px);
+    background-position: center;
 }
 
 .contact-cta {
@@ -1444,7 +1543,9 @@ section#contact:before {
     position: relative;
     z-index: 1
 }
-
+.contact-inner .eyebrow.light {
+    text-align: left;
+}
 .contact-inner h2 {
     font-size: 54px
 }
@@ -1945,6 +2046,16 @@ a.whatsapp:before {
 }
 
 @media(max-width:520px) {
+    div#videoModal .video-modal-content {
+        max-width: 80%;
+    }
+
+    div#videoModal span.close-modal {
+        font-size: 26px;
+        width: 30px;
+        height: 30px;
+    }
+
     span.line-icon img {
         max-height: 80px;
         margin-top: 20px;
@@ -1999,6 +2110,10 @@ a.whatsapp:before {
         background-position: 58% center
     }
 
+    .hero-bg img {
+        object-position: 58% center;
+    }
+
     .hero-shade {
         background: linear-gradient(90deg, rgba(10, 34, 26, .83), rgba(10, 34, 26, .38)), linear-gradient(0deg, rgba(10, 27, 21, .35), transparent)
     }
@@ -2012,7 +2127,7 @@ a.whatsapp:before {
     }
 
     .hero-actions {
-        align-items: flex-start;
+        align-items: center;
         flex-direction: column;
         gap: 20px
     }
@@ -2041,7 +2156,10 @@ a.whatsapp:before {
         row-gap: 18px;
         padding: 22px 0
     }
-
+    .trust-grid svg {
+    width: 22px;
+        height: 22px;
+    }
     .trust-grid>div:nth-child(2) {
         border: 0
     }

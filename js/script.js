@@ -27,21 +27,48 @@ document.querySelectorAll('.main-nav a').forEach(link => {
   });
 });
 
-const slides = [
-  'https://rishikeshyogkendra.com/assets/img/home/hero-slider/slider-two.webp',
-  'https://rishikeshyogkendra.com/assets/img/home/hero-slider/slider-four.webp',
-  'https://rishikeshyogkendra.com/assets/img/home/hero-slider/slider-one.webp'
-];
-let currentSlide = 0;
 const heroBg = document.getElementById('heroBg');
+const heroSlides = heroBg ? Array.from(heroBg.querySelectorAll('img')) : [];
 const count = document.querySelector('.hero-count');
-function showSlide(index) {
-  currentSlide = (index + slides.length) % slides.length;
-  heroBg.style.backgroundImage = `url("${slides[currentSlide]}")`;
-  if (count) count.innerHTML = `0${currentSlide + 1} <i></i> 0${slides.length}`;
+const heroBottomCount = document.querySelector('.hero-bottom span:first-child');
+const SLIDE_INTERVAL_MS = 5000;
+let currentSlide = 0;
+let slideTimer = null;
+
+function formatSlideNum(num) {
+  return String(num).padStart(2, '0');
 }
-document.querySelector('.hero-next')?.addEventListener('click', () => showSlide(currentSlide + 1));
-document.querySelector('.hero-prev')?.addEventListener('click', () => showSlide(currentSlide - 1));
+
+function showSlide(index) {
+  const totalSlides = heroSlides.length;
+  if (!heroBg || totalSlides === 0) return;
+
+  currentSlide = (index + totalSlides) % totalSlides;
+  heroBg.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+  const currentLabel = formatSlideNum(currentSlide + 1);
+  const totalLabel = formatSlideNum(totalSlides);
+
+  if (count) count.innerHTML = `${currentLabel} <i></i> ${totalLabel}`;
+  if (heroBottomCount) heroBottomCount.textContent = `${currentLabel} — ${totalLabel}`;
+}
+
+function startAutoSlide() {
+  if (heroSlides.length <= 1) return;
+  clearInterval(slideTimer);
+  slideTimer = setInterval(() => showSlide(currentSlide + 1), SLIDE_INTERVAL_MS);
+}
+
+function goToSlide(index) {
+  showSlide(index);
+  startAutoSlide();
+}
+
+document.querySelector('.hero-next')?.addEventListener('click', () => goToSlide(currentSlide + 1));
+document.querySelector('.hero-prev')?.addEventListener('click', () => goToSlide(currentSlide - 1));
+
+showSlide(0);
+startAutoSlide();
 
 // Demo form: prepares an email to the school. Replace with your backend endpoint for production.
 document.getElementById('enquiryForm')?.addEventListener('submit', event => {
