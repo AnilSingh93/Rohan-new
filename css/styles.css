@@ -427,8 +427,6 @@ h1 em {
     /* background: linear-gradient(115deg, #fdf6ea26 0%, #fffaf329 38%, #ffffff00 62%);
         backdrop-filter: blur(10px); */
     background: #00000075;
-    opacity: .6;
-
 }
 
 .hero-content {
