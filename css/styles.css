@@ -136,7 +136,8 @@ a {
 .site-header {
     padding: 5px 0;
     background: #ffffffd6;
-    position: sticky;
+    position: fixed;
+    width:100%;
     top: 0;
     z-index: 20;
     border-bottom: 1px solid rgba(30, 55, 45, .08);
