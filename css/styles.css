@@ -136,10 +136,10 @@ a {
 .site-header {
     padding: 5px 0;
     background: #ffffffd6;
-    position: fixed;
-    width:100%;
-    top: 0;
+    position: sticky;
+    width: 100%;
     z-index: 20;
+    top: 0;
     border-bottom: 1px solid rgba(30, 55, 45, .08);
     backdrop-filter: blur(6px);
 }
@@ -1542,9 +1542,11 @@ section#contact:before {
     position: relative;
     z-index: 1
 }
+
 .contact-inner .eyebrow.light {
     text-align: left;
 }
+
 .contact-inner h2 {
     font-size: 54px
 }
@@ -1674,6 +1676,7 @@ section#contact:before {
     font-size: 12px;
     letter-spacing: .04em;
     opacity: .8;
+    align-items: center;
 }
 
 .footer-grid>div:not(:first-child) a:hover {
@@ -1730,8 +1733,29 @@ a.whatsapp:before {
     fill: #fff;
 }
 
+.footer-bottom ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+}
+
+.footer-bottom ul li a svg path {
+    fill: #fff;
+}
+
+.footer-bottom ul li a svg {
+    width: 20px;
+    height: 20px;
+}
 
 @media(max-width:1050px) {
+    .openMenu header.site-header {
+        position: fixed;
+        top: 0;
+    }
+
     .main-nav {
         gap: 14px
     }
@@ -2155,10 +2179,12 @@ a.whatsapp:before {
         row-gap: 18px;
         padding: 22px 0
     }
+
     .trust-grid svg {
-    width: 22px;
+        width: 22px;
         height: 22px;
     }
+
     .trust-grid>div:nth-child(2) {
         border: 0
     }
